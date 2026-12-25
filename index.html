@@ -1,0 +1,1081 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TWINS 90 | ملابس وهودي - CLOTHING & HOODIES</title>
+    <!-- وصف SEO للمساعدة في الظهور في جوجل -->
+    <meta name="description" content="تسوق أحدث صيحات الملابس الشبابية والهوديز في مصر من متجر TWINS 90 (ملابس وهودي | CLOTHING & HOODIES) بأفضل الأسعار مع خدمة الدفع عند الاستلام والتوصيل لجميع المحافظات.">
+    
+    <!-- خط القاهرة (Cairo) من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#111111',
+                            charcoal: '#1A1A1A',
+                            gold: '#D4AF37',
+                            goldHover: '#B8952B',
+                            silver: '#C0C0C0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F4F4F5;
+        }
+        /* إخفاء شريط التمرير للأقسام في الموبايل مع إبقاء التمرير فعالاً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* انتقالات ناعمة */
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-gold selection:text-brand-black">
+
+    <!-- ==================== الشريط العلوي (Header) ==================== -->
+    <header class="sticky top-0 z-40 bg-brand-black text-white shadow-md border-b border-brand-gold/30">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3 sm:gap-6">
+                
+                <!-- الشعار (Logo) -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-brand-gold/60 shadow-sm shrink-0 group-hover:scale-105 transition flex items-center justify-center p-0.5">
+                        <img 
+                            src="logo.jpg" 
+                            alt="TWINS 90 Logo" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/100x100/FFFFFF/111111?text=TWINS+90';"
+                            class="w-full h-full object-contain rounded-lg"
+                        >
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">TWINS <span class="text-brand-gold">90</span></span>
+                        <span class="text-[10px] text-brand-silver font-semibold tracking-wider">ملابس وهودي | CLOTHING & HOODIES</span>
+                    </div>
+                </a>
+
+                <!-- شريط البحث المباشر (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-2xl relative">
+                    <input 
+                        type="text" 
+                        id="searchInputDesktop"
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن هودي، تيشيرت، بنطلون، جاكيت، حذاء..." 
+                        class="w-full py-2.5 pr-4 pl-12 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold text-sm"
+                    >
+                    <button class="absolute left-0 top-0 bottom-0 px-4 bg-brand-gold hover:bg-brand-goldHover text-brand-black rounded-l-xl flex items-center justify-center transition">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- أيقونة السلة ومعلومات التوصيل -->
+                <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+                    <div class="hidden lg:flex items-center gap-1.5 text-xs text-slate-200">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold"></i>
+                        <div class="flex flex-col leading-none">
+                            <span class="text-[10px] text-brand-silver">التوصيل إلى</span>
+                            <span class="font-bold">جميع محافظات مصر</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCart()" class="relative flex items-center gap-2 bg-brand-charcoal hover:bg-zinc-800 border border-brand-gold/40 px-3 py-2 rounded-xl transition cursor-pointer">
+                        <div class="relative">
+                            <i data-lucide="shopping-cart" class="w-6 h-6 text-white"></i>
+                            <span id="cartBadge" class="absolute -top-2 -right-2 bg-brand-gold text-brand-black text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                        </div>
+                        <span class="hidden sm:inline font-bold text-sm">السلة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط البحث المباشر (Mobile) -->
+            <div class="md:hidden pb-3">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="searchInputMobile"
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن ملابسك المفضلة..." 
+                        class="w-full py-2 pr-4 pl-11 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-gold text-sm"
+                    >
+                    <div class="absolute left-0 top-0 bottom-0 px-3.5 bg-brand-gold text-brand-black rounded-l-xl flex items-center justify-center">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط الأقسام (Categories Bar) -->
+        <nav class="bg-brand-charcoal border-t border-zinc-800">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <div id="categoryPills" class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar">
+                    <!-- يتم توليد الأزرار ديناميكياً عبر JS -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== البانر الرئيسي (Hero Banner) ==================== -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-l from-brand-black via-zinc-900 to-brand-black text-white shadow-xl border border-brand-gold/30">
+            <!-- خلفية زخرفية -->
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:22px_22px]"></div>
+            
+            <div class="relative z-10 grid md:grid-cols-12 items-center gap-6 p-6 sm:p-10">
+                <div class="md:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 bg-brand-gold/15 border border-brand-gold/40 text-brand-gold text-xs font-bold px-3.5 py-1 rounded-full">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>ملابس وهودي | CLOTHING & HOODIES</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                        أناقة عصرية من <span class="text-brand-gold">TWINS 90</span> في كل مكان بمصر
+                    </h1>
+                    <p class="text-brand-silver text-sm sm:text-base max-w-xl leading-relaxed">
+                        تسوق خامات قطنية 100% وهوديز أوفر سايز بتصاميم فخمة. استمتع بميزة <strong class="text-white">المعاينة والدفع عند الاستلام</strong> وشحن مجاني للطلبات فوق 1500 ج.م.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#productsSection" class="bg-brand-gold hover:bg-brand-goldHover text-brand-black font-extrabold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2 text-sm sm:text-base">
+                            <span>تسوق الآن</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </a>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-brand-silver bg-white/5 px-4 py-3 rounded-xl border border-white/10">
+                            <i data-lucide="truck" class="w-4 h-4 text-brand-gold"></i>
+                            <span>توصيل خلال 2-4 أيام عمل</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- اللوجو الرسمي في البانر + مميزات سريعة -->
+                <div class="md:col-span-5 flex flex-col gap-3 items-center">
+                    <div class="w-full max-w-[270px] bg-white rounded-2xl p-3 shadow-2xl border-2 border-brand-gold/60 overflow-hidden flex items-center justify-center">
+                        <img 
+                            src="logo.jpg" 
+                            alt="TWINS 90 - ملابس وهودي" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/FFFFFF/111111?text=TWINS+90';"
+                            class="w-full h-auto object-contain rounded-xl"
+                        >
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 w-full">
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-xl text-center">
+                            <i data-lucide="banknote" class="w-5 h-5 text-brand-gold mx-auto mb-1"></i>
+                            <h3 class="font-bold text-xs">الدفع عند الاستلام</h3>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-3 rounded-xl text-center">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-brand-gold mx-auto mb-1"></i>
+                            <h3 class="font-bold text-xs">شحن مجاني +1500 ج.م</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== شبكة المنتجات (Products Grid) ==================== -->
+    <main id="productsSection" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8">
+        
+        <!-- شريط العنوان وعدد النتائج -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+                <h2 id="sectionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">جميع المنتجات</h2>
+                <p id="resultsCount" class="text-xs sm:text-sm text-slate-500 mt-0.5">جاري تحميل المنتجات...</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                <i data-lucide="filter" class="w-4 h-4 text-brand-gold"></i>
+                <select id="sortSelect" onchange="handleSort(this.value)" class="bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-gold cursor-pointer">
+                    <option value="featured">الترتيب: الأكثر مبيعاً</option>
+                    <option value="priceLow">السعر: من الأقل إلى الأعلى</option>
+                    <option value="priceHigh">السعر: من الأعلى إلى الأقل</option>
+                    <option value="rating">الأعلى تقييماً</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- الشبكة -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <!-- يتم توليد البطاقات ديناميكياً عبر JS -->
+        </div>
+
+        <!-- حالة عدم وجود نتائج بحث -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <i data-lucide="search-x" class="w-14 h-14 text-slate-300 mx-auto mb-3"></i>
+            <h3 class="text-lg font-bold text-slate-700">لم نجد منتجات مطابقة لبحثك</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-4">جرب البحث بكلمة أخرى أو تصفح جميع الأقسام.</p>
+            <button onclick="resetFilters()" class="bg-brand-gold hover:bg-brand-goldHover text-brand-black font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                عرض جميع المنتجات
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== نافذة تفاصيل المنتج (Modal) ==================== -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in relative">
+            <button onclick="closeModal()" class="absolute top-3 left-3 z-10 w-9 h-9 bg-white/90 hover:bg-slate-100 rounded-full flex items-center justify-center shadow text-slate-700 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modalContent" class="grid md:grid-cols-2 gap-6 p-4 sm:p-6">
+                <!-- يتم حقن محتوى المنتج هنا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== درج سلة المشتريات (Slide-out Cart Drawer) ==================== -->
+    <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 z-50 h-full w-full sm:w-[430px] bg-white shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- رأس السلة -->
+        <div class="flex items-center justify-between p-4 bg-brand-black text-white border-b border-brand-gold/30">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-gold"></i>
+                <h2 class="font-bold text-lg">سلة المشتريات</h2>
+                <span id="cartDrawerCount" class="bg-brand-gold text-brand-black text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <button onclick="closeCart()" class="p-1.5 hover:bg-white/10 rounded-lg transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- شريط التقدم للشحن المجاني -->
+        <div class="bg-zinc-100 border-b border-zinc-200 px-4 py-2.5">
+            <p id="freeShippingText" class="text-xs font-semibold text-brand-black mb-1.5 text-center"></p>
+            <div class="w-full h-2 bg-zinc-300 rounded-full overflow-hidden">
+                <div id="freeShippingBar" class="h-full bg-brand-gold transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- محتوى السلة + نموذج الطلب -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+            <div id="cartItemsContainer" class="space-y-3">
+                <!-- عناصر السلة -->
+            </div>
+
+            <!-- نموذج بيانات العميل للواتساب -->
+            <div id="checkoutFormSection" class="hidden pt-4 border-t border-slate-200 space-y-3">
+                <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                    <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-gold"></i>
+                    <span>بيانات التوصيل (الدفع عند الاستلام)</span>
+                </h3>
+                <div class="space-y-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">الاسم بالكامل *</label>
+                        <input type="text" id="custName" placeholder="مثال: أحمد محمد" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">رقم الموبايل *</label>
+                        <input type="tel" id="custPhone" placeholder="مثال: 010xxxxxxxx" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold" dir="ltr">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">المحافظة والعنوان بالتفصيل *</label>
+                        <textarea id="custAddress" rows="2" placeholder="المحافظة، المنطقة، اسم الشارع، رقم العمارة والشقة" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-gold"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ملخص الأسعار وزر الواتساب -->
+        <div id="cartFooter" class="hidden border-t border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>المجموع الفرعي:</span>
+                    <span id="subtotalPrice" class="font-bold">0 ج.م</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>مصاريف الشحن:</span>
+                    <span id="shippingPrice" class="font-bold">60 ج.م</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="totalPrice" class="text-brand-black">0 ج.م</span>
+                </div>
+            </div>
+
+            <button onclick="checkoutViaWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>إتمام الطلب عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[60] transform translate-y-20 opacity-0 transition-all duration-300 bg-brand-black text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-semibold border border-brand-gold/50">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-gold"></i>
+        <span id="toastMessage">تمت الإضافة إلى السلة</span>
+    </div>
+
+    <!-- ==================== التذييل (Footer) ==================== -->
+    <footer class="bg-brand-black text-brand-silver mt-12 border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-white border border-brand-gold/60 shrink-0 flex items-center justify-center p-0.5">
+                        <img 
+                            src="logo.jpg" 
+                            alt="TWINS 90 Logo" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/100x100/FFFFFF/111111?text=TWINS+90';"
+                            class="w-full h-full object-contain rounded-lg"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-white text-lg block">TWINS <span class="text-brand-gold">90</span></span>
+                        <span class="text-[11px] text-brand-silver font-semibold">ملابس وهودي | CLOTHING & HOODIES</span>
+                    </div>
+                </div>
+                <p class="text-zinc-400 leading-relaxed">
+                    وجهتك الأولى لتسوق الملابس الشبابية والهوديز العصرية في مصر من TWINS 90 بأعلى جودة وأفضل سعر، مع خدمة عملاء سريعة وتوصيل لباب البيت.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">الأقسام الرئيسية</h4>
+                <ul class="space-y-2 text-zinc-400">
+                    <li><button onclick="selectCategory('هوديز وسويت شيرت')" class="hover:text-brand-gold transition">هوديز وسويت شيرت</button></li>
+                    <li><button onclick="selectCategory('تيشيرتات')" class="hover:text-brand-gold transition">تيشيرتات قطنية</button></li>
+                    <li><button onclick="selectCategory('بنطلونات')" class="hover:text-brand-gold transition">بنطلونات جينز وكارجو</button></li>
+                    <li><button onclick="selectCategory('جاكيتات')" class="hover:text-brand-gold transition">جاكيتات شتوية وخريفية</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">خدمة العملاء</h4>
+                <ul class="space-y-2 text-zinc-400">
+                    <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-gold"></i> <span dir="ltr">010 0000 0000</span></li>
+                    <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-brand-gold"></i> يومياً من 10 ص إلى 11 م</li>
+                    <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-gold"></i> القاهرة، مصر</li>
+                </ul>
+            </div>
+        </div>
+        <div class="bg-black/60 py-4 text-center text-xs text-zinc-500 border-t border-zinc-900">
+            © 2026 TWINS 90 - ملابس وهودي | CLOTHING & HOODIES. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <!-- ==================== كود JavaScript التفاعلي ==================== -->
+    <script>
+        // إعدادات المتجر
+        const STORE_WHATSAPP = "201000000000"; // استبدله برقم واتساب متجرك
+        const FREE_SHIPPING_THRESHOLD = 1500;
+        const SHIPPING_FEE = 60;
+
+        // الأقسام المتاحة
+        const categories = [
+            "الكل",
+            "هوديز وسويت شيرت",
+            "تيشيرتات",
+            "بنطلونات",
+            "جاكيتات",
+            "أحذية"
+        ];
+
+        // بيانات المنتجات (12 منتجاً بأسعار مصرية واقعية)
+        const products = [
+            {
+                id: 1,
+                title: "هودي أوفر سايز قطن ميلتون ثقيل",
+                category: "هوديز وسويت شيرت",
+                price: 650,
+                originalPrice: 820,
+                rating: 4.8,
+                reviews: 124,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أسود", hex: "#1f2937" },
+                    { name: "رمادي", hex: "#6b7280" },
+                    { name: "بيج", hex: "#d6d3d1" }
+                ],
+                sizes: ["S", "M", "L", "XL"],
+                material: "قطن 100% ميلتون مبطن من الداخل، مقاوم للوبر.",
+                description: "هودي عملي بقصة أوفر سايز عصرية، مثالي لأيام الشتاء الباردة والخروج اليومي."
+            },
+            {
+                id: 2,
+                title: "سويت شيرت كرو نيك كلاسيك",
+                category: "هوديز وسويت شيرت",
+                price: 520,
+                originalPrice: 650,
+                rating: 4.6,
+                reviews: 89,
+                image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أبيض أوف وايت", hex: "#f5f5f4" },
+                    { name: "كحلي", hex: "#1e3a8a" },
+                    { name: "زيتي", hex: "#3f6212" }
+                ],
+                sizes: ["M", "L", "XL"],
+                material: "قطن مصري معالج بنسبة 95% و5% ليكرا للمرونة.",
+                description: "تصميم بسيط وأنيق يسهل تنسيقه مع الجينز أو البنطلونات الكارجو."
+            },
+            {
+                id: 3,
+                title: "تيشيرت بيزك أوفر سايز صيفي",
+                category: "تيشيرتات",
+                price: 290,
+                originalPrice: 380,
+                rating: 4.9,
+                reviews: 210,
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أبيض", hex: "#ffffff" },
+                    { name: "أسود", hex: "#111827" },
+                    { name: "رمادي فاتح", hex: "#d1d5db" }
+                ],
+                sizes: ["S", "M", "L", "XL"],
+                material: "قطن سنجل جيرسي ناعم بارد على الجسم.",
+                description: "قطعة أساسية في خزانة كل شاب، لا يتغير لونها أو مقاسها مع الغسيل المتكرر."
+            },
+            {
+                id: 4,
+                title: "تيشيرت بولو سليم فيت أنيق",
+                category: "تيشيرتات",
+                price: 390,
+                originalPrice: 480,
+                rating: 4.7,
+                reviews: 76,
+                image: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "كحلي", hex: "#172554" },
+                    { name: "نبيتي", hex: "#7f1d1d" },
+                    { name: "أسود", hex: "#18181b" }
+                ],
+                sizes: ["S", "M", "L", "XL"],
+                material: "بيكيه قطني فاخر جيد التهوية.",
+                description: "مثالي للمناسبات الكاجوال وشبه الرسمية، مع ياقة متينة تحافظ على شكلها."
+            },
+            {
+                id: 5,
+                title: "بنطلون كارجو جيوب جانبية عريض",
+                category: "بنطلونات",
+                price: 680,
+                originalPrice: 850,
+                rating: 4.8,
+                reviews: 153,
+                image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "زيتي", hex: "#4d5d53" },
+                    { name: "بيج", hex: "#c2b280" },
+                    { name: "أسود", hex: "#1f2937" }
+                ],
+                sizes: ["S", "M", "L", "XL"],
+                material: "جبردين قطني ثقيل مع أربطة تحكم سفلية.",
+                description: "بنطلون عملي جداً بـ 6 جيوب واسعة ومظهر ستريت وير عصري."
+            },
+            {
+                id: 6,
+                title: "بنطلون جينز وايد ليج فاتح",
+                category: "بنطلونات",
+                price: 720,
+                originalPrice: 900,
+                rating: 4.5,
+                reviews: 94,
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أزرق فاتح", hex: "#60a5fa" },
+                    { name: "أزرق غامق", hex: "#1e3a8a" }
+                ],
+                sizes: ["S", "M", "L", "XL"],
+                material: "دينم قطني متين بدون بهتان.",
+                description: "قصة مريحة وعصرية تناسب الأحذية الرياضية والسويت شيرتات."
+            },
+            {
+                id: 7,
+                title: "جاكيت بامبر مبطن ضد الماء",
+                category: "جاكيتات",
+                price: 1150,
+                originalPrice: 1450,
+                rating: 4.9,
+                reviews: 67,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "زيتي", hex: "#365314" },
+                    { name: "أسود", hex: "#0f172a" }
+                ],
+                sizes: ["M", "L", "XL"],
+                material: "بوليستر ووتر بروف مع بطانة فايبر دافئة.",
+                description: "يحمي من الرياح والأمطار الخفيفة مع تصميم أنيق وجيوب داخلية آمنة."
+            },
+            {
+                id: 8,
+                title: "جاكيت جينز كلاسيك شتوي",
+                category: "جاكيتات",
+                price: 950,
+                originalPrice: 1200,
+                rating: 4.7,
+                reviews: 112,
+                image: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أزرق ثلجي", hex: "#93c5fd" },
+                    { name: "رمادي داكن", hex: "#374151" }
+                ],
+                sizes: ["S", "M", "L", "XL"],
+                material: "جينز أصلي ثقيل ببطانة داخلية مريحة.",
+                description: "قطعة لا تبطل موضتها أبداً، مثالية فوق الهودي أو التيشيرت الأبيض."
+            },
+            {
+                id: 9,
+                title: "سنيكرز رياضي مريح للمشي اليومي",
+                category: "أحذية",
+                price: 890,
+                originalPrice: 1150,
+                rating: 4.8,
+                reviews: 178,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أحمر / أسود", hex: "#dc2626" },
+                    { name: "أبيض", hex: "#f3f4f6" },
+                    { name: "أسود", hex: "#111827" }
+                ],
+                sizes: ["41", "42", "43", "44"],
+                material: "نعل طبي مرن ممتص للصدمات ووجه شبكي للتهوية.",
+                description: "مصمم لراحة القدم طوال اليوم سواء في الجامعة أو العمل أو الجيم."
+            },
+            {
+                id: 10,
+                title: "حذاء كاجوال أبيض كلاسيك",
+                category: "أحذية",
+                price: 780,
+                originalPrice: 950,
+                rating: 4.7,
+                reviews: 135,
+                image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أبيض", hex: "#ffffff" },
+                    { name: "أسود", hex: "#1f2937" }
+                ],
+                sizes: ["41", "42", "43", "44"],
+                material: "جلد صناعي فاخر سهل التنظيف مع نعل مخيط.",
+                description: "يتناسق مع جميع الإطلالات الكاجوال والكلاسيك البسيطة."
+            },
+            {
+                id: 11,
+                title: "هودي سحاب كامل (Zip-Up) عملي",
+                category: "هوديز وسويت شيرت",
+                price: 690,
+                originalPrice: 860,
+                rating: 4.6,
+                reviews: 64,
+                image: "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "رمادي", hex: "#6b7280" },
+                    { name: "أسود", hex: "#111827" }
+                ],
+                sizes: ["M", "L", "XL"],
+                material: "قطن ميلتون ناعم بسحاب معدني متين.",
+                description: "سهل الارتداء والخلع ومثالي للتنسيق فوق التيشيرتات."
+            },
+            {
+                id: 12,
+                title: "بنطلون سويت بانتس رياضي مريح",
+                category: "بنطلونات",
+                price: 440,
+                originalPrice: 550,
+                rating: 4.8,
+                reviews: 109,
+                image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=600&q=80",
+                colors: [
+                    { name: "أسود", hex: "#111827" },
+                    { name: "رمادي", hex: "#9ca3af" }
+                ],
+                sizes: ["S", "M", "L", "XL"],
+                material: "قطن مخلوط مريح بوسط مطاطي وأربطة.",
+                description: "الأفضل للنادي الرياضي أو المشاوير السريعة والمنزل."
+            }
+        ];
+
+        // حالة التطبيق
+        let currentCategory = "الكل";
+        let searchQuery = "";
+        let currentSort = "featured";
+        let cart = JSON.parse(localStorage.getItem('twinz90_cart')) || [];
+        // حفظ المقاس واللون المختارين لكل منتج على البطاقة
+        let selectedOptions = {};
+
+        // تهيئة الاختيارات الافتراضية لكل منتج
+        products.forEach(p => {
+            selectedOptions[p.id] = {
+                size: p.sizes[1] || p.sizes[0],
+                color: p.colors[0].name
+            };
+        });
+
+        // تشغيل عند تحميل الصفحة
+        window.onload = function() {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        };
+
+        // رسم أزرار الأقسام
+        function renderCategories() {
+            const container = document.getElementById('categoryPills');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === currentCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="whitespace-nowrap px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                            isActive 
+                            ? 'bg-brand-gold text-brand-black shadow-sm' 
+                            : 'bg-zinc-800 text-slate-100 hover:bg-zinc-700'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // اختيار قسم
+        function selectCategory(cat) {
+            currentCategory = cat;
+            document.getElementById('sectionTitle').textContent = cat === "الكل" ? "جميع المنتجات" : cat;
+            renderCategories();
+            renderProducts();
+            document.getElementById('productsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // البحث المباشر
+        function handleSearch(value) {
+            searchQuery = value.trim().toLowerCase();
+            // مزامنة حقول البحث بين الموبايل والديسكتوب
+            document.getElementById('searchInputDesktop').value = value;
+            document.getElementById('searchInputMobile').value = value;
+            renderProducts();
+        }
+
+        // الترتيب
+        function handleSort(value) {
+            currentSort = value;
+            renderProducts();
+        }
+
+        // إعادة ضبط الفلاتر
+        function resetFilters() {
+            currentCategory = "الكل";
+            searchQuery = "";
+            currentSort = "featured";
+            document.getElementById('searchInputDesktop').value = "";
+            document.getElementById('searchInputMobile').value = "";
+            document.getElementById('sortSelect').value = "featured";
+            document.getElementById('sectionTitle').textContent = "جميع المنتجات";
+            renderCategories();
+            renderProducts();
+        }
+
+        // رسم النجوم
+        function getStarsHTML(rating) {
+            const fullStars = Math.floor(rating);
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                stars += `<svg class="w-3.5 h-3.5 ${i < fullStars ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+            }
+            return stars;
+        }
+
+        // رسم بطاقات المنتجات
+        function renderProducts() {
+            let filtered = products.filter(p => {
+                const matchCat = currentCategory === "الكل" || p.category === currentCategory;
+                const matchSearch = !searchQuery || p.title.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (currentSort === "priceLow") filtered.sort((a, b) => a.price - b.price);
+            if (currentSort === "priceHigh") filtered.sort((a, b) => b.price - a.price);
+            if (currentSort === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('resultsCount').textContent = `عرض ${filtered.length} منتج`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const opts = selectedOptions[p.id];
+                const discount = p.originalPrice ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+                        <!-- صورة المنتج -->
+                        <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" onclick="openModal(${p.id})">
+                            <img 
+                                src="${p.image}" 
+                                alt="${p.title}" 
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/111111/D4AF37?text=TWINS+90';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            ${discount > 0 ? `<span class="absolute top-2.5 right-2.5 bg-red-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">خصم ${discount}%</span>` : ''}
+                            <button class="absolute bottom-2.5 left-2.5 bg-white/90 hover:bg-white text-slate-800 text-[11px] font-bold px-2.5 py-1 rounded-lg shadow opacity-0 group-hover:opacity-100 transition">
+                                عرض التفاصيل
+                            </button>
+                        </div>
+
+                        <!-- تفاصيل البطاقة -->
+                        <div class="p-4 flex-1 flex flex-col gap-2.5">
+                            <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                <span>${p.category}</span>
+                                <div class="flex items-center gap-1">
+                                    <div class="flex">${getStarsHTML(p.rating)}</div>
+                                    <span class="font-bold text-slate-700">${p.rating}</span>
+                                    <span>(${p.reviews})</span>
+                                </div>
+                            </div>
+
+                            <h3 onclick="openModal(${p.id})" class="font-bold text-sm sm:text-base text-slate-900 line-clamp-2 cursor-pointer hover:text-brand-gold transition">
+                                ${p.title}
+                            </h3>
+
+                            <!-- السعر -->
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-lg font-extrabold text-slate-900">${p.price} <span class="text-xs font-bold">ج.م</span></span>
+                                ${p.originalPrice ? `<span class="text-xs text-slate-400 line-through">${p.originalPrice} ج.م</span>` : ''}
+                            </div>
+
+                            <!-- اختيار اللون والمقاس السريع -->
+                            <div class="pt-2 border-t border-slate-100 space-y-2 mt-auto">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-semibold text-slate-500">المقاس:</span>
+                                    <div class="flex gap-1">
+                                        ${p.sizes.map(s => `
+                                            <button 
+                                                onclick="selectCardSize(${p.id}, '${s}')"
+                                                class="px-2 py-0.5 text-[11px] font-bold rounded-md border transition cursor-pointer ${
+                                                    opts.size === s 
+                                                    ? 'bg-brand-black text-white border-brand-black' 
+                                                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400'
+                                                }">
+                                                ${s}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-semibold text-slate-500">اللون: <strong class="text-slate-800">${opts.color}</strong></span>
+                                    <div class="flex gap-1.5">
+                                        ${p.colors.map(c => `
+                                            <button 
+                                                title="${c.name}"
+                                                onclick="selectCardColor(${p.id}, '${c.name}')"
+                                                class="w-4 h-4 rounded-full border cursor-pointer transition ${
+                                                    opts.color === c.name 
+                                                    ? 'ring-2 ring-offset-1 ring-brand-gold border-slate-400' 
+                                                    : 'border-slate-300'
+                                                }"
+                                                style="background-color: ${c.hex};">
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- زر الإضافة إلى السلة -->
+                            <button 
+                                onclick="addToCart(${p.id})"
+                                class="w-full mt-2 bg-brand-gold hover:bg-brand-goldHover active:scale-[0.98] text-brand-black font-extrabold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                <span>أضف إلى السلة</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function selectCardSize(productId, size) {
+            selectedOptions[productId].size = size;
+            renderProducts();
+        }
+
+        function selectCardColor(productId, colorName) {
+            selectedOptions[productId].color = colorName;
+            renderProducts();
+        }
+
+        // نافذة تفاصيل المنتج (Modal)
+        function openModal(productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            const opts = selectedOptions[p.id];
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="rounded-xl overflow-hidden bg-slate-100 aspect-square">
+                    <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full">${p.category}</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${p.title}</h2>
+                        <div class="flex items-center gap-2 text-xs text-slate-600">
+                            <div class="flex">${getStarsHTML(p.rating)}</div>
+                            <span class="font-bold">${p.rating}</span>
+                            <span>(${p.reviews} تقييم)</span>
+                        </div>
+                        <div class="flex items-baseline gap-2.5 pt-1">
+                            <span class="text-2xl font-extrabold text-slate-900">${p.price} ج.م</span>
+                            ${p.originalPrice ? `<span class="text-sm text-slate-400 line-through">${p.originalPrice} ج.م</span>` : ''}
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed pt-2">${p.description}</p>
+                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl text-xs text-slate-700">
+                            <strong class="text-slate-900">الخامة:</strong> ${p.material}
+                        </div>
+
+                        <!-- المقاسات -->
+                        <div class="pt-2">
+                            <span class="block text-xs font-bold text-slate-700 mb-1.5">اختر المقاس:</span>
+                            <div class="flex gap-2">
+                                ${p.sizes.map(s => `
+                                    <button onclick="selectedOptions[${p.id}].size='${s}'; openModal(${p.id}); renderProducts();" class="px-4 py-2 text-xs font-bold rounded-xl border transition ${opts.size === s ? 'bg-brand-black text-white border-brand-black' : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500'}">${s}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- الألوان -->
+                        <div class="pt-1">
+                            <span class="block text-xs font-bold text-slate-700 mb-1.5">اختر اللون: <span class="text-brand-gold">${opts.color}</span></span>
+                            <div class="flex gap-2">
+                                ${p.colors.map(c => `
+                                    <button title="${c.name}" onclick="selectedOptions[${p.id}].color='${c.name}'; openModal(${p.id}); renderProducts();" class="w-7 h-7 rounded-full border transition ${opts.color === c.name ? 'ring-2 ring-offset-2 ring-brand-gold' : 'border-slate-300'}" style="background-color: ${c.hex};"></button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart(${p.id}); closeModal();" class="w-full bg-brand-gold hover:bg-brand-goldHover text-brand-black font-extrabold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span>أضف إلى السلة الآن</span>
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إضافة إلى السلة
+        function addToCart(productId) {
+            const p = products.find(item => item.id === productId);
+            const opts = selectedOptions[productId];
+            const key = `${p.id}-${opts.size}-${opts.color}`;
+
+            const existing = cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    id: p.id,
+                    title: p.title,
+                    price: p.price,
+                    image: p.image,
+                    size: opts.size,
+                    color: opts.color,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${p.title}" للسلة`);
+        }
+
+        function updateQty(key, change) {
+            const item = cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += change;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.key !== key);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(key) {
+            cart = cart.filter(i => i.key !== key);
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            localStorage.setItem('twinz90_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('cartDrawerCount').textContent = totalItems;
+
+            const container = document.getElementById('cartItemsContainer');
+            const checkoutSection = document.getElementById('checkoutFormSection');
+            const footer = document.getElementById('cartFooter');
+
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+            const shipping = (subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD) ? 0 : SHIPPING_FEE;
+            const total = subtotal + shipping;
+
+            // شريط الشحن المجاني
+            const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            document.getElementById('freeShippingBar').style.width = `${progress}%`;
+            document.getElementById('freeShippingText').innerHTML = subtotal >= FREE_SHIPPING_THRESHOLD
+                ? '🎉 مبروك! حصلت على <strong>شحن مجاني</strong> لطلبك'
+                : `أضف منتجات بقيمة <strong>${remaining} ج.م</strong> للحصول على شحن مجاني`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto mb-2 opacity-40"></i>
+                        <p class="font-bold text-slate-600">سلة المشتريات فارغة</p>
+                        <p class="text-xs mt-1">ابدأ بإضافة ملابسك المفضلة الآن</p>
+                    </div>
+                `;
+                checkoutSection.classList.add('hidden');
+                footer.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            checkoutSection.classList.remove('hidden');
+            footer.classList.remove('hidden');
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    <img src="${item.image}" alt="${item.title}" class="w-20 h-20 object-cover rounded-lg shrink-0">
+                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-900 truncate">${item.title}</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">المقاس: <strong>${item.size}</strong> | اللون: <strong>${item.color}</strong></p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-sm font-extrabold text-slate-900">${item.price * item.qty} ج.م</span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 bg-white border border-slate-300 rounded-md font-bold text-sm hover:bg-slate-100">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 bg-white border border-slate-300 rounded-md font-bold text-sm hover:bg-slate-100">+</button>
+                                <button onclick="removeFromCart('${item.key}')" class="mr-1 text-red-500 hover:text-red-700 p-1" title="حذف">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('subtotalPrice').textContent = `${subtotal} ج.م`;
+            document.getElementById('shippingPrice').textContent = shipping === 0 ? "مجاني 🎉" : `${shipping} ج.م`;
+            document.getElementById('totalPrice').textContent = `${total} ج.م`;
+            lucide.createIcons();
+        }
+
+        function openCart() {
+            document.getElementById('cartOverlay').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('-translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('-translate-x-full');
+        }
+
+        // إتمام الطلب عبر واتساب
+        function checkoutViaWhatsApp() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast("يرجى إدخال الاسم ورقم الموبايل والعنوان أولاً", true);
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+            const total = subtotal + shipping;
+
+            let message = `🛍️ *طلب جديد من متجر TWINS 90 (ملابس وهودي)*\n`;
+            message += `━━━━━━━━━━━━━━━\n`;
+            message += `*المنتجات المطلوبة:*\n`;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.title}\n`;
+                message += `   • المقاس: ${item.size} | اللون: ${item.color}\n`;
+                message += `   • الكمية: ${item.qty} × ${item.price} ج.م = ${item.price * item.qty} ج.م\n`;
+            });
+
+            message += `━━━━━━━━━━━━━━━\n`;
+            message += `• المجموع الفرعي: ${subtotal} ج.م\n`;
+            message += `• الشحن: ${shipping === 0 ? 'مجاني' : shipping + ' ج.م'}\n`;
+            message += `• *الإجمالي النهائي: ${total} ج.م*\n`;
+            message += `━━━━━━━━━━━━━━━\n`;
+            message += `*بيانات العميل:*\n`;
+            message += `• الاسم: ${name}\n`;
+            message += `• الموبايل: ${phone}\n`;
+            message += `• العنوان: ${address}\n`;
+            message += `• طريقة الدفع: الدفع عند الاستلام`;
+
+            const url = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // إشعار Toast
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.className = `fixed bottom-5 right-5 z-[60] transform transition-all duration-300 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-semibold border ${
+                isError 
+                ? 'bg-red-600 text-white border-red-400' 
+                : 'bg-brand-black text-white border-brand-gold/50'
+            }`;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+```
